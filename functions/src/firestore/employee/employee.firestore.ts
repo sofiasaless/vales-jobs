@@ -1,5 +1,6 @@
 /* eslint-disable object-curly-spacing */
 /* eslint-disable require-jsdoc */
+import { getTodayNumber } from "../../util/functions";
 import { Collections } from "../collections.enum";
 import { db } from "../config";
 import { EmployeeModel, EmployeeTypes } from "./employee.model";
@@ -7,7 +8,9 @@ import { EmployeeModel, EmployeeTypes } from "./employee.model";
 class EmployeeFirestore {
   async getAllDueEmployees() {
     console.debug("looking for all employees");
-    const today = new Date().getDate();
+
+    const today = getTodayNumber();
+
     console.debug("today is ", today);
     const employeeSnapshot = await db
       .collection(Collections.EMPLOYEES)

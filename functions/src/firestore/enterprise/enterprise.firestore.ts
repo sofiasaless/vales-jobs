@@ -8,6 +8,7 @@ import {
 import { EmployeeModel } from "../employee/employee.model";
 import { db } from "../config";
 import { BaseFirestore } from "../base.firestore";
+import { getTodayDate } from "../../util/functions";
 
 class EnterpriseFirestore extends BaseFirestore {
   constructor() {
@@ -15,9 +16,9 @@ class EnterpriseFirestore extends BaseFirestore {
   }
 
   async getWhoExpiresSoon() {
-    const inTwoDays = new Date().getDate() + 2;
+    const expiresInTwoDays = getTodayDate().getDate() + 2;
     const enterpriseSnapshot = await this.setup()
-      .where("dia_pagamento", "==", inTwoDays)
+      .where("dia_pagamento", "==", expiresInTwoDays)
       .get();
 
     const enterprises: EnterpriseToCreateInvoiceModel[] =
