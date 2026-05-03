@@ -1,10 +1,10 @@
-import { CreateAvaliableInvoiceNotificationService } from "./services/notifications/availableInvoice/createAvaliableInvoiceNotification.service";
-import { CreateEmployeePaymentNotificationService } from "./services/notifications/paymentDueDay/createEmployeePaymentNotification.service";
-import { SendNotificationService } from "./services/notifications/sendNotification.service";
+// import { CreateAvaliableInvoiceNotificationService } from "./services/notifications/availableInvoice/createAvaliableInvoiceNotification.service";
+// import { CreateEmployeePaymentNotificationService } from "./services/notifications/paymentDueDay/createEmployeePaymentNotification.service";
+// import { SendNotificationService } from "./services/notifications/sendNotification.service";
 
-const service = new CreateEmployeePaymentNotificationService();
+// const service = new CreateEmployeePaymentNotificationService();
 
-const sendService = new SendNotificationService();
+// const sendService = new SendNotificationService();
 
 // service
 //   .execute()
