@@ -1,11 +1,42 @@
 /* eslint-disable max-len */
 /* eslint-disable require-jsdoc */
 import { Collections } from "../collections.enum";
-import { EnterpriseModel } from "./enterprise.model";
+import {
+  EnterpriseModel,
+  EnterpriseToCreateInvoiceModel,
+} from "./enterprise.model";
 import { EmployeeModel } from "../employee/employee.model";
 import { db } from "../config";
+import { BaseFirestore } from "../base.firestore";
 
-class EnterpriseFirestore {
+class EnterpriseFirestore extends BaseFirestore {
+  constructor() {
+    super(Collections.ENTERPRISES);
+  }
+
+  async getWhoExpiresSoon() {
+    const inTwoDays = new Date().getDate() + 2;
+    const enterpriseSnapshot = await this.setup()
+      .where("dia_pagamento", "==", inTwoDays)
+      .get();
+
+    const enterprises: EnterpriseToCreateInvoiceModel[] =
+      enterpriseSnapshot.docs.map((doc) => {
+        const { dia_pagamento, pushTokens, valor_plano, link_padrao } =
+          doc.data();
+
+        return {
+          id: doc.id,
+          dia_pagamento,
+          link_padrao,
+          pushTokens,
+          valor_plano,
+        };
+    });
+
+    return enterprises;
+  }
+
   private async getById(id: string) {
     console.debug("searching for enterprise ", id);
     const docSnapshot = await db

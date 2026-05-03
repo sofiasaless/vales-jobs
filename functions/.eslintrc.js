@@ -33,5 +33,6 @@ module.exports = {
     "max-len": "off",
     "arrow-parens": "off",
     "indent": "off",
+    "camelcase": "off",
   },
 };
