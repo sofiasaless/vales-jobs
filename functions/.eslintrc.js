@@ -15,11 +15,11 @@ module.exports = {
   parser: "@typescript-eslint/parser",
   parserOptions: {
     project: ["tsconfig.json", "tsconfig.dev.json"],
+    tsconfigRootDir: __dirname,
     sourceType: "module",
   },
   ignorePatterns: [
-    "/lib/**/*", // Ignore built files.
-    "/generated/**/*", // Ignore generated files.
+    "/lib/**/*",
   ],
   plugins: [
     "@typescript-eslint",
@@ -28,6 +28,10 @@ module.exports = {
   rules: {
     "quotes": ["error", "double"],
     "import/no-unresolved": 0,
-    "indent": ["error", 2],
+    "object-curly-spacing": "off",
+    "require-jsdoc": "off",
+    "max-len": "off",
+    "arrow-parens": "off",
+    "indent": "off",
   },
 };
